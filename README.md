@@ -44,7 +44,7 @@ biii.eu sends registration, password-reset and notification emails. The servers 
 - Credentials live only in `web/sites/default/settings.local.php` on each server. Never commit them. Copy the "Outgoing email" block from `settings.local.php-template` and fill it in.
 - The sender address (`system.site` `mail`) must be one the SMTP account may send as; otherwise mail is rejected or lands in spam.
 - After a change: `drush cr`, then request a password reset on the site. Failures show in `drush watchdog:show --type=mail`.
-- Local DDEV catches all mail in Mailpit, so a local test does not prove delivery from the server.
+- DDEV's default mail setup captures mail in Mailpit, which does not prove delivery from the server. An explicit external SMTP override bypasses that capture and can send real emails; point the SMTP transport at Mailpit when testing locally if you want messages captured.
 
 ---
 
